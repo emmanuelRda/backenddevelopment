@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main class="container flex-grow-1 py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="m-0">Students (<%= students.length %>)</h2>
+    <a href="/register" class="btn btn-success"><i class="bi bi-plus-lg"></i> Add student</a>
+  </div>
+
+  <%- include('partials/alerts') %>
+
+  <!-- Search Bar -->
+  <form class="input-group mb-3" action="/students" method="GET">
+    <input type="text" class="form-control" name="q" value="<%= q %>" placeholder="Search by name or email">
+    <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-search"></i></button>
+    <% if (q) { %><a href="/students" class="btn btn-outline-danger">Clear</a><% } %>
+  </form>
+
+  <% if (students.length === 0) { %>
+    <div class="alert alert-info">No students found. <a href="/register">Register the first one</a>.</div>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Full name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Year</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% students.forEach((s, index) => { %>
+            <tr>
+              <td><%= index + 1 %></td>
+              <td><%= s.fullName %></td>
+              <td><%= s.email %></td>
+              <td><%= s.phone || '-' %></td>
+              <td>Year <%= s.level %></td>
+              <td class="text-end">
+                <a href="/students/<%= s.id %>/edit" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
+                <form action="/students/<%= s.id %>/delete" method="POST" class="d-inline"
+                      onsubmit="return confirm('Delete <%= s.fullName %>?');">
+                  <button type="submit" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>

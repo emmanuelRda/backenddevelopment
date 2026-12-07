@@ -1,0 +1,48 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<header class="bg-light py-5 border-bottom">
+  <div class="container text-center">
+    <h1 class="display-4 fw-bold">Student Management System</h1>
+    <p class="lead text-muted mb-4">Register, view and manage students quickly.</p>
+    <a href="/register" class="btn btn-primary btn-lg me-2">Register a student</a>
+    <a href="/students" class="btn btn-outline-secondary btn-lg">View students</a>
+  </div>
+</header>
+
+<main class="container flex-grow-1 py-5">
+  <div class="row g-4">
+    <div class="col-12 col-md-4">
+      <div class="card h-100 shadow-sm text-center">
+        <div class="card-body">
+          <i class="bi bi-person-plus-fill fs-1 text-success"></i>
+          <h5 class="card-title mt-2">Register</h5>
+          <p class="card-text">Add a new student to the system.</p>
+          <a href="/register" class="btn btn-outline-success">Open</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <div class="card h-100 shadow-sm text-center">
+        <div class="card-body">
+          <i class="bi bi-people-fill fs-1 text-primary"></i>
+          <h5 class="card-title mt-2">Students</h5>
+          <p class="card-text">See, edit and delete students (<%= totalStudents %> registered).</p>
+          <a href="/students" class="btn btn-outline-primary">Open</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <div class="card h-100 shadow-sm text-center">
+        <div class="card-body">
+          <i class="bi bi-info-circle-fill fs-1 text-info"></i>
+          <h5 class="card-title mt-2">About</h5>
+          <p class="card-text">A project for CS80543 Backend Development.</p>
+          <a href="#" class="btn btn-outline-info">Open</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
